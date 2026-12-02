@@ -6,6 +6,7 @@ import { validateImage } from '../images';
 import { Icon } from '../components/Art';
 import { Avatar } from '../components/Avatar';
 import { avatarColors } from '../utils/avatar';
+import { reviewStatus } from '../utils/review';
 import { Head, Field, Button, Dialog, Empty, ResourceState } from '../components/UI';
 function EditProfile({ close }) {
   const { user, updateProfile, upload, setMessage } = useApp();
@@ -222,39 +223,41 @@ export function ProfilePage() {
             {!contacts.loading &&
               !contacts.error &&
               (contacts.data?.length ? (
-                contacts.data.map(({ trip: t, eligible, reviewed, reason }) => (
-                  <div
-                    className="[&_>_.btn]:w-full [&_>_.btn]:min-h-12 pt-4.5 px-0 pb-0 [&_.tag]:my-4.5 [&_.tag]:mx-0 [&_.tag]:w-full"
-                    key={t.id}
-                  >
-                    <div className="inline-person flex items-center gap-3 [&_small]:flex [&_small]:items-center [&_small]:gap-[5px]">
-                      <Avatar
-                        src={t.person.avatar}
-                        name={t.person.name}
-                        color={t.person.avatarColor}
-                        className="avatar w-10.5 h-10.5 rounded-[50%] flex-none [&.large]:w-18 [&.large]:h-18 [&.giant]:w-[125px] [&.giant]:h-[125px] mobile:[&.giant]:w-18! mobile:[&.giant]:h-18!"
-                      />
-                      <div>
-                        <b>
-                          {t.person.name} · {t.city} Trip
-                        </b>
-                        <p>{range(t)}</p>
+                contacts.data.map(({ trip: t, eligible, reviewed, reason }) => {
+                  const status = reviewStatus({ trip: t, eligible, reviewed, reason });
+                  return (
+                    <div
+                      className="[&_>_.btn]:w-full [&_>_.btn]:min-h-12 pt-4.5 px-0 pb-0"
+                      key={t.id}
+                    >
+                      <div className="inline-person flex items-center gap-3 [&_small]:flex [&_small]:items-center [&_small]:gap-[5px]">
+                        <Avatar
+                          src={t.person.avatar}
+                          name={t.person.name}
+                          color={t.person.avatarColor}
+                          className="avatar w-10.5 h-10.5 rounded-[50%] flex-none [&.large]:w-18 [&.large]:h-18 [&.giant]:w-[125px] [&.giant]:h-[125px] mobile:[&.giant]:w-18! mobile:[&.giant]:h-18!"
+                        />
+                        <div>
+                          <b>
+                            {t.person.name} · {t.city} Trip
+                          </b>
+                          <p>{range(t)}</p>
+                        </div>
                       </div>
+                      <div className="my-4 rounded-xl bg-sage p-3 text-deep">
+                        <span className="block text-sm font-semibold">{status.label}</span>
+                        {status.description && (
+                          <p className="mt-1 block! text-xs! text-deep">{status.description}</p>
+                        )}
+                      </div>
+                      {eligible && (
+                        <Button icon="star" to={'/ulasan/' + t.id}>
+                          Beri Ulasan
+                        </Button>
+                      )}
                     </div>
-                    <span className="tag bg-sage text-deep inline-flex items-center justify-center py-[7px] px-[23px] rounded-[50px] text-[12px] font-semibold">
-                      {reviewed
-                        ? 'Ulasan sudah dikirim'
-                        : eligible
-                          ? 'Bisa memberi ulasan'
-                          : reason}
-                    </span>
-                    {eligible && (
-                      <Button icon="star" to={'/ulasan/' + t.id}>
-                        Beri Ulasan
-                      </Button>
-                    )}
-                  </div>
-                ))
+                  );
+                })
               ) : (
                 <Empty>Belum ada permintaan kontak tercatat.</Empty>
               ))}

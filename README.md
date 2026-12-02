@@ -56,6 +56,8 @@ Tombol **Kembali** tersedia di halaman akun dan halaman lanjutan. Jika halaman d
 
 Ulasan tersedia dari riwayat kontak di halaman Profil setelah trip selesai. Pengguna harus sudah masuk dan pernah membuka kontak WhatsApp trip tersebut. Setiap akun hanya bisa memberi satu ulasan per trip dan tidak bisa mengulas trip miliknya sendiri.
 
+Status di riwayat kontak menampilkan tanggal mulai bisa memberi ulasan, yaitu sehari setelah tanggal selesai trip pukul 00.00 WIB. Setelah ulasan diizinkan, tombol **Beri Ulasan** muncul; setelah dikirim, status berubah menjadi **Ulasan sudah dikirim**.
+
 Rating 1–5 bintang menilai pengalaman komunikasi dan kejelasan biaya jastiper. Rating di profil jastiper merupakan rata-rata ulasan yang diterima.
 
 Foto bukti bersifat opsional, maksimal tiga foto per ulasan. Foto bisa diperbesar atau dihapus sebelum ulasan dikirim, lalu tampil bersama ulasan di profil jastiper. Foto yang sudah tampil juga bisa dibuka dalam ukuran penuh.
