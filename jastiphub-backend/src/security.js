@@ -29,9 +29,10 @@ export function requireUser(req, res, next) {
 }
 export function allowedAppOrigins(config) {
   const allowed = new Set([config.origin]);
-  if (!config.production) {
-    allowed.add(`http://127.0.0.1:${config.port}`);
-    allowed.add(`http://localhost:${config.port}`);
+  const frontend = new URL(config.origin);
+  if (!config.production && ['127.0.0.1', 'localhost'].includes(frontend.hostname)) {
+    frontend.hostname = frontend.hostname === 'localhost' ? '127.0.0.1' : 'localhost';
+    allowed.add(frontend.origin);
   }
   return allowed;
 }

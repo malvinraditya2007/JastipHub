@@ -1,3 +1,13 @@
+const apiBaseUrl = (
+  import.meta.env.VITE_API_BASE_URL?.trim() || 'http://127.0.0.1:3001/api/v1'
+).replace(/\/+$/, '');
+
+export function mediaUrl(value) {
+  return typeof value === 'string' && value.startsWith('/uploads/')
+    ? new URL(value, apiBaseUrl).href
+    : value;
+}
+
 let csrfToken = null;
 export const setCsrfToken = (value) => {
   csrfToken = value;
@@ -15,7 +25,7 @@ export async function request(path, { method = 'GET', body, signal, full = false
   if (csrfToken) headers['X-CSRF-Token'] = csrfToken;
   if (body && !(body instanceof FormData)) headers['Content-Type'] = 'application/json';
   try {
-    const response = await fetch('/api/v1' + path, {
+    const response = await fetch(apiBaseUrl + path, {
       method,
       credentials: 'include',
       headers,

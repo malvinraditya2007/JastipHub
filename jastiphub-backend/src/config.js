@@ -6,8 +6,10 @@ const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 export function configuration(env = process.env) {
   const production = env.NODE_ENV === 'production';
   const host = env.HOST || (production ? '0.0.0.0' : '127.0.0.1');
-  const port = Number(env.PORT || 5173);
-  const origin = new URL(env.APP_ORIGIN || `http://127.0.0.1:${port}`).origin;
+  const port = Number(env.PORT || 3001);
+  if (!Number.isInteger(port) || port < 1 || port > 65535)
+    throw new Error('PORT harus nomor port antara 1 dan 65535.');
+  const origin = new URL(env.APP_ORIGIN || 'http://127.0.0.1:5173').origin;
   const databaseHost = env.DB_HOST?.trim();
   const databaseUser = env.DB_USER?.trim();
   const databaseName = env.DB_NAME?.trim();

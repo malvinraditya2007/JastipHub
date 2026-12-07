@@ -5,28 +5,22 @@ import { initDatabase } from './database/init.js';
 import { createRepositories } from './database/repositories/index.js';
 import { createApp } from './app.js';
 import { errorHandler, missing } from './errors.js';
-import { mountFrontend } from './web.js';
 
 let db;
 let server;
-let vite;
 let cleanup;
 try {
   const config = configuration();
-  const dev = process.argv.includes('--dev');
-  if (dev && config.production)
-    throw new Error('Gunakan npm run build lalu npm start untuk production.');
   db = database(config.database);
   await initDatabase(db);
   const repositories = createRepositories(db);
   const app = await createApp(db, config);
   server = createServer(app);
-  vite = await mountFrontend(app, server, dev);
   app.use((req, res, next) => next(missing()));
   app.use(errorHandler);
 
   server.listen(config.port, config.host, () => {
-    console.log(`JastipHub: http://${config.host}:${config.port}`);
+    console.log(`JastipHub API: http://${config.host}:${config.port}`);
   });
   server.on('error', (error) => {
     console.error(error.message);
@@ -51,7 +45,6 @@ async function stop() {
   const connection = db;
   db = undefined;
   clearInterval(cleanup);
-  await vite?.close();
   if (server) await new Promise((resolve) => server.close(resolve));
   await connection.close();
 }

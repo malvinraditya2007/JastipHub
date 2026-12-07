@@ -7,13 +7,19 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "node --env-file-if-exists=jastiphub-backend/.env --watch jastiphub-backend/src/index.js --dev",
-    "build": "vite build --config jastiphub-frontend/vite.config.js",
-    "start": "node --env-file-if-exists=jastiphub-backend/.env jastiphub-backend/src/index.js",
+    "dev": "concurrently --kill-others --names frontend,backend \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "vite --config jastiphub-frontend/vite.config.js",
+    "dev:backend": "node --env-file-if-exists=jastiphub-backend/.env --watch jastiphub-backend/src/index.js",
+    "build": "npm run build:frontend",
+    "build:frontend": "vite build --config jastiphub-frontend/vite.config.js",
+    "start": "npm run start:backend",
+    "start:backend": "node --env-file-if-exists=jastiphub-backend/.env jastiphub-backend/src/index.js",
+    "start:frontend": "vite preview --config jastiphub-frontend/vite.config.js",
     "db:init": "node --env-file-if-exists=jastiphub-backend/.env jastiphub-backend/src/database/init.js",
     "lint": "eslint .",
-    "format": "prettier --write jastiphub-backend/src jastiphub-frontend/src jastiphub-frontend/index.html jastiphub-frontend/vite.config.js *.js package.json",
-    "format:check": "prettier --check jastiphub-backend/src jastiphub-frontend/src jastiphub-frontend/index.html jastiphub-frontend/vite.config.js *.js package.json"
+    "test": "node --test tests/server-split.test.js",
+    "format": "prettier --write jastiphub-backend/src jastiphub-frontend/src jastiphub-frontend/index.html jastiphub-frontend/vite.config.js tests *.js package.json",
+    "format:check": "prettier --check jastiphub-backend/src jastiphub-frontend/src jastiphub-frontend/index.html jastiphub-frontend/vite.config.js tests *.js package.json"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.2.0",
@@ -35,6 +41,7 @@
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.1.0",
     "@vitejs/plugin-react": "^5.1.0",
+    "concurrently": "^9.1.0",
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.14.0",

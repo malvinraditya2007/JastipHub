@@ -1,7 +1,7 @@
 import { ApiError } from './errors.js';
 import { allowedAppOrigins } from './security.js';
 
-// Hanya frontend yang dikonfigurasi boleh membaca API dengan cookie sesi.
+// Izinkan origin frontend secara eksplisit agar cookie sesi bisa dipakai lintas origin.
 export function cors(config) {
   const allowed = allowedAppOrigins(config);
 

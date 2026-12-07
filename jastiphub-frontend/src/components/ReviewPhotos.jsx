@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Art, Icon } from './Art';
 import { Button, Dialog } from './UI';
+import { mediaUrl } from '../services/api';
 
 export function ReviewPhotos({ photos = [], onRemove, disabled = false }) {
   const [active, setActive] = useState(null);
@@ -43,7 +44,7 @@ export function ReviewPhotos({ photos = [], onRemove, disabled = false }) {
           onClose={() => setActive(null)}
         >
           <img
-            src={photos[active]}
+            src={mediaUrl(photos[active])}
             alt={`Foto bukti ulasan ${active + 1} dalam ukuran penuh`}
             className="mt-4 max-h-[60svh] w-full rounded-xl object-contain bg-warm"
           />

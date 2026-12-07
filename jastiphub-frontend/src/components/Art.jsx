@@ -1,5 +1,6 @@
 import { twMerge } from 'tailwind-merge';
 import { defaultCoverAssets } from '../data';
+import { mediaUrl } from '../services/api';
 const picture = {
   logo: ['explore-JastipHubImportedAirplaneLogo', 165.03, 148.21, -33.21, -19.78],
   hero: ['explore-HeroPhotoImportedBackgroundOnly', 100, 149.07, 0, -7.22],
@@ -39,7 +40,7 @@ export function Art({
       )
     );
   const [file, width = 100, height = 100, left = 0, top = 0] = source || [];
-  const src = landmark ? '/art/covers/' + name : file ? '/art/' + file + '.png' : name;
+  const src = landmark ? '/art/covers/' + name : file ? '/art/' + file + '.png' : mediaUrl(name);
   const imageStyle = {
     '--art-width': width + '%',
     '--art-height': height + '%',
