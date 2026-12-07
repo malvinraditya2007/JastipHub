@@ -91,11 +91,10 @@ JastipHub/
     .env.example                  # Contoh isian pengaturan
     src/
       index.js                    # Menjalankan dan menghentikan server
-      app.js                      # Menyatukan bagian-bagian backend
+      app.js                      # Menyatukan backend dan mendaftarkan routes
       web.js                      # Menampilkan frontend dari server
       config.js                   # Membaca pengaturan dari .env
       config/destinations.js      # Daftar negara dan cover destinasi
-      routes.js                   # Mendaftarkan alamat layanan backend
       routes/                     # Layanan akun, trip, ulasan, dan upload
       services/                   # Proses di balik fitur aplikasi
       security.js                 # Pemeriksaan password dan akses akun

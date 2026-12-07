@@ -5,8 +5,12 @@ import { randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { missing } from './errors.js';
 import { browserProtection } from './security.js';
-import { rateLimitRequests } from './http.js';
-import { registerRoutes, SESSION_COOKIE } from './routes.js';
+import { rateLimitRequests, sendSuccess } from './http.js';
+import { registerAuthRoutes, SESSION_COOKIE } from './routes/auth.js';
+import { registerUserRoutes } from './routes/users.js';
+import { registerTripRoutes } from './routes/trips.js';
+import { registerInteractionRoutes } from './routes/interactions.js';
+import { registerMediaRoutes } from './routes/media.js';
 import { createRepositories } from './database/repositories/index.js';
 import { createServices } from './services/index.js';
 import { cors } from './cors.js';
@@ -71,7 +75,12 @@ export async function createApp(database, config) {
     next();
   });
   api.use(browserProtection(config));
-  registerRoutes(api, services, config);
+  api.get('/health', async (req, res) => sendSuccess(res, await services.health()));
+  registerAuthRoutes(api, services, config);
+  registerUserRoutes(api, services);
+  registerTripRoutes(api, services);
+  registerInteractionRoutes(api, services);
+  registerMediaRoutes(api, services);
 
   api.use((req, res, next) => next(missing()));
   app.use(['/api', '/uploads'], (req, res, next) => next(missing()));
